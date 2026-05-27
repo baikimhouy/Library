@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="library_invoice" pageWidth="420" pageHeight="595" columnWidth="380" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b062dc89-53c5-4397-9cf1-4f35d28e7b0c">
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<parameter name="Total" class="java.lang.Double"/>
+	<parameter name="Discount" class="java.lang.Double"/>
+	<parameter name="FinalTotal" class="java.lang.Double"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="Bookcode" class="java.lang.Integer"/>
+	<field name="Bookname" class="java.lang.String"/>
+	<field name="QTY" class="java.lang.Integer"/>
+	<field name="Price" class="java.lang.Double"/>
+	<field name="Amount" class="java.lang.Double"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="110" splitType="Stretch">
+			<image>
+				<reportElement x="-1" y="10" width="130" height="80" uuid="c76af3b0-681f-4dcc-b0a9-f089df60f059"/>
+				<imageExpression><![CDATA["D:/project/finalJava/img/catlogo1.png"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="210" y="50" width="199" height="30" uuid="3e8448ac-26f8-4ccd-9e6c-f394b6f5c13e"/>
+				<textElement>
+					<font size="16"/>
+				</textElement>
+				<text><![CDATA[CAT STORE INVOICE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="228" y="80" width="149" height="19" uuid="c4b76777-a6e5-48f5-976a-988b0eb080f3"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Contact us via : 098 654 432]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="61" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="76" height="30" uuid="95f61074-4719-4075-8c7b-8a8ce28e11e3">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="74509db3-5d58-4b9b-8c10-ad53efa67172"/>
+				</reportElement>
+				<text><![CDATA[Book Code]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="76" y="0" width="76" height="30" uuid="09891d5b-77e8-4c7b-8ea4-c0e7abc09f60">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="dca4468a-5a04-4e64-ace7-95b2fd186877"/>
+				</reportElement>
+				<text><![CDATA[Book Name]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="152" y="0" width="76" height="30" uuid="23200f94-4de9-47be-b242-a9fe0be39b08">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2d6f3f37-8906-4523-b9a1-0160d4d939bd"/>
+				</reportElement>
+				<text><![CDATA[QTY]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="228" y="0" width="76" height="30" uuid="e40e20f7-0e75-4e6f-93d5-ee56235be4d1">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="006331db-2401-4997-b8f9-0d0b9ae1d6ca"/>
+				</reportElement>
+				<text><![CDATA[Price]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="304" y="0" width="76" height="30" uuid="d22cba25-6916-4412-bdbf-2c459c99497c">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="dc5d32ee-6dcc-414a-ac4f-15be112f9258"/>
+				</reportElement>
+				<text><![CDATA[Amount]]></text>
+			</staticText>
+			<line>
+				<reportElement x="-19" y="30" width="429" height="1" uuid="2bb412de-9e55-4547-8b2e-5ce07aedc341"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="58" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="76" height="30" uuid="c4eb2d0d-24ee-43f5-b7d1-9f732f5d2730">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="74509db3-5d58-4b9b-8c10-ad53efa67172"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{Bookcode}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="76" y="0" width="76" height="30" uuid="f8a86bd6-9350-41b1-8f46-3a6450ff19bc">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="dca4468a-5a04-4e64-ace7-95b2fd186877"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{Bookname}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="152" y="0" width="76" height="30" uuid="cb7279f2-ae8e-4e25-9447-b232bc88188d">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2d6f3f37-8906-4523-b9a1-0160d4d939bd"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{QTY}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="228" y="0" width="76" height="30" uuid="f4b9bd8d-0b8a-4dfe-86dc-f6460ce68708">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="006331db-2401-4997-b8f9-0d0b9ae1d6ca"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{Price}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="304" y="0" width="76" height="30" uuid="0e171a34-1cf5-42f8-8b02-ba77d2cde096">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="dc5d32ee-6dcc-414a-ac4f-15be112f9258"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{Amount}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="102" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="13" width="78" height="20" uuid="80a446a1-8e23-4284-9810-d8f9d7e6d734"/>
+				<text><![CDATA[Total :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="33" width="78" height="20" uuid="32a3fe53-3597-4221-b6ba-da5249582135"/>
+				<text><![CDATA[Discount :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="-1" y="53" width="78" height="20" uuid="5457ba4f-9930-4256-9987-c8e49f2cbf43"/>
+				<text><![CDATA[Payment :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="310" y="14" width="70" height="18" uuid="b48913c5-95e1-4ef9-81dd-bb362778f1ec"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["$" + String.format("%.2f", $P{Total})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="310" y="33" width="70" height="20" uuid="de1a1ee6-57a0-4bb5-bab1-54904495e40d"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[(Double)$P{Discount} + "%"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="310" y="50" width="70" height="20" uuid="c3c95771-5004-44f5-855b-44f7ca458650"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["$" + String.format("%.2f", $P{FinalTotal})]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="-15" y="101" width="420" height="1" uuid="975380d0-d524-481a-89f9-c75c5ecb1053"/>
+			</line>
+		</band>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch">
+			<staticText>
+				<reportElement x="140" y="10" width="149" height="19" uuid="fd10703f-7d69-4461-aacf-64c7db901bb2"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Have a good day !]]></text>
+			</staticText>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>
